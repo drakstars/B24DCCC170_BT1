@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu Về Tôi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 25px 0 15px 0;
+            font-size: 1.8em;
+            border-left: 5px solid #764ba2;
+            padding-left: 15px;
+            background: linear-gradient(90deg, #f8f9ff, transparent);
+            padding: 10px 0 10px 15px;
+            border-radius: 5px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            background-color: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #667eea;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8f9ff;
+        }
+
+        table tr:hover {
+            background-color: #e6ecff;
+            transition: background-color 0.3s ease;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background-color: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .skills-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #f8f9ff, #e6ecff);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .contact-info h2 {
+            color: white;
+            border-left: 5px solid white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="profile-section">
+            <div class="profile-info">
+                <p>Xin chào mọi người! Tôi là Nguyễn Trung Kiên, một sinh viên năm 2 chuyên ngành Công nghệ Thông tin tại Học viện Bưu chính Viễn thông.</p>
+                <p>Tôi đam mê lập trình web và luôn tìm hiểu các công nghệ mới. Hiện tại tôi đang tập trung phát triển kỹ năng Front-end Development và Back-end Development.</p>
+                <p>Ngoài coding, tôi còn yêu thích đọc sách, nghe nhạc và chơi game. Mục tiêu của tôi là trở thành một Full-stack Developer chuyên nghiệp.</p>
+            </div>
+        </div>
+
+        <h2><span class="emoji">📊</span>Thông tin cá nhân</h2>
+        <table>
+            <tr>
+                <th>Thông tin</th>
+                <th>Chi tiết</th>
+            </tr>
+            <tr>
+                <td>Họ và tên</td>
+                <td>Nguyễn Trung Kiên</td>
+            </tr>
+            <tr>
+                <td>Tuổi</td>
+                <td>19 tuổi</td>
+            </tr>
+            <tr>
+                <td>Ngành học</td>
+                <td>Công nghệ Thông tin</td>
+            </tr>
+            <tr>
+                <td>Trường</td>
+                <td>Học viện Bưu chính Viễn thông</td>
+            </tr>
+            <tr>
+                <td>Sở thích</td>
+                <td>Lập trình, Đọc sách, Gaming, Nghe nhạc</td>
+            </tr>
+            <tr>
+                <td>Nơi ở</td>
+                <td>Hà Nội, Việt Nam</td>
+            </tr>
+        </table>
+
+        <h2><span class="emoji">💻</span>Kỹ năng lập trình</h2>
+        <div class="skills-section">
+            <div class="skill-item">
+                <h3>HTML & CSS</h3>
+                <p>Intermediate</p>
+            </div>
+            <div class="skill-item">
+                <h3>JavaScript</h3>
+                <p>Beginner</p>
+            </div>
+            <div class="skill-item">
+                <h3>Python</h3>
+                <p>Intermediate</p>
+            </div>
+            <div class="skill-item">
+                <h3>Java</h3>
+                <p>Beginner</p>
+            </div>
+            <div class="skill-item">
+                <h3>Git & GitHub</h3>
+                <p>Intermediate</p>
+            </div>
+            <div class="skill-item">
+                <h3>MySQL</h3>
+                <p>Beginner</p>
+            </div>
+        </div>
+
+        <h2><span class="emoji">🎯</span>Mục tiêu nghề nghiệp</h2>
+        <p>Tôi mong muốn trở thành một Full-stack Developer chuyên nghiệp với khả năng:</p>
+        <div style="margin-left: 20px;">
+            <p>• Phát triển ứng dụng web hiện đại và responsive</p>
+            <p>• Làm việc với các framework như React, Vue.js, Node.js</p>
+            <p>• Thiết kế và quản lý cơ sở dữ liệu hiệu quả</p>
+            <p>• Áp dụng các best practices trong phát triển phần mềm</p>
+            <p>• Làm việc nhóm và quản lý dự án chuyên nghiệp</p>
+        </div>
+
+    
+
+        <div class="contact-info">
+            <h2><span class="emoji">📞</span>Thông tin liên hệ</h2>
+            <p><span class="emoji">📧</span>Email: KienNT.B24CC170@stu.ptit.edu.vn</p>
+            <p><span class="emoji">📱</span>Số điện thoại: 0368155960</p>
+        </div>
+    </div>
+</body>
+</html>
